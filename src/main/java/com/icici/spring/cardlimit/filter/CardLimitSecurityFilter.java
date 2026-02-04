@@ -63,7 +63,7 @@ public class CardLimitSecurityFilter extends OncePerRequestFilter {
         }
 
         // Validate Authorization header
-        if (auth == null || auth.isBlank()) {
+        if (auth == null || auth.trim().isEmpty()) {
             log.warn("[CARD LIMIT FILTER] REJECTED - Missing Authorization header from IP: {}", clientIp);
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.getWriter().write("Unauthorized: missing Authorization");
@@ -93,7 +93,7 @@ public class CardLimitSecurityFilter extends OncePerRequestFilter {
 
     private String extractClientIp(HttpServletRequest req) {
         String xf = req.getHeader("X-Forwarded-For");
-        if (xf != null && !xf.isBlank()) {
+        if (xf != null && !xf.trim().isEmpty()) {
             return xf.split(",")[0].trim();
         }
         return req.getRemoteAddr();

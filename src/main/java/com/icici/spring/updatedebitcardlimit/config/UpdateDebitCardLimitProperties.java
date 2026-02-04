@@ -43,9 +43,9 @@ public class UpdateDebitCardLimitProperties {
         log.info("  DEH Base URL           : {}", dehBaseUrl);
         log.info("  DEH Update Limits Path : {}", dehUpdateLimitsPath);
         log.info("  IP Whitelist           : {}", ipWhitelist);
-        log.info("  API Key Present        : {}", (apiKey != null && !apiKey.isBlank()) ? "YES" : "NO");
-        log.info("  Public Key Present     : {}", (pubKeyRequest != null && !pubKeyRequest.isBlank()) ? "YES" : "NO");
-        log.info("  Private Key Present    : {}", (privKeyResponse != null && !privKeyResponse.isBlank()) ? "YES" : "NO");
+        log.info("  API Key Present        : {}", (apiKey != null && !apiKey.trim().isEmpty()) ? "YES" : "NO");
+        log.info("  Public Key Present     : {}", (pubKeyRequest != null && !pubKeyRequest.trim().isEmpty()) ? "YES" : "NO");
+        log.info("  Private Key Present    : {}", (privKeyResponse != null && !privKeyResponse.trim().isEmpty()) ? "YES" : "NO");
         log.info("========================================================================");
     }
 

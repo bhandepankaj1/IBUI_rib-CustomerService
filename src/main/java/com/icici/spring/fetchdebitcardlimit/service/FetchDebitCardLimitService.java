@@ -68,7 +68,7 @@ public class FetchDebitCardLimitService implements IFetchDebitCardLimitService {
         log.info("[CALL DEH] DEH responded - Status: {}, Time: {} ms", dehResponse.getStatusCode(), elapsedMs);
 
         String dehBody = dehResponse.getBody();
-        if (dehBody == null || dehBody.isBlank()) {
+        if (dehBody == null || dehBody.trim().isEmpty()) {
             log.error("[CALL DEH] EMPTY response received from DEH!");
             throw new RuntimeException("Empty response from DEH");
         }
