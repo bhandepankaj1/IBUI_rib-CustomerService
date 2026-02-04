@@ -1,0 +1,71 @@
+[
+  {
+    "accountId": "IN30302868460254",
+    "accountName": "NEELAM SURESH BABU",
+    "accountNickName": "NEELAM SURESH BABU",
+    "accountStatus": {
+      "codeType": "ACS",
+      "cmCode": "001",
+      "codeDescription": "Open"
+    },
+    "accountCurrency": {
+      "codeType": "CRN",
+      "cmCode": "INR",
+      "codeDescription": "₹"
+    },
+    "asOfDate": "2021-09-30T17:58:54",
+    "accountOpenDate": "2003-02-04T00:00:00",
+    "accountAccessIndicator": {
+      "codeType": "UAA",
+      "cmCode": "N",
+      "codeDescription": "Transaction and Inquiry allowed"
+    },
+    "parentAccountType": {
+      "codeType": "MAT",
+      "cmCode": "OPR",
+      "codeDescription": "Operative Accounts"
+    },
+    "accountType": {
+      "codeType": "OPR",
+      "cmCode": "SBA",
+      "codeDescription": "Savings"
+    },
+    "productCategory": {
+      "codeType": "CTG",
+      "cmCode": "RDGEN",
+      "codeDescription": "Recurring Deposit"
+    },
+    "branchCode": "000000",
+    "isJointAccount": "N",
+    "customerType": {
+      "codeType": "CTP",
+      "cmCode": "INT",
+      "codeDescription": "Own"
+    },
+    "customerId": "902/IN30302868460254",
+    "balances": [
+      {
+        "type": "totalBalance",
+        "amountDetails": {
+          "amount": 0,
+          "currency": "INR"
+        }
+      },
+      {
+        "type": "availableBal",
+        "amountDetails": {
+          "amount": 5000000.0,
+          "currency": "INR"
+        }
+      },
+      {
+        "type": "linkedFDBalance",
+        "amountDetails": {
+          "amount": 0.0,
+          "currency": "INR"
+        }
+      }
+    ],
+    "partOfConsolidatedBal": false
+  }
+]
