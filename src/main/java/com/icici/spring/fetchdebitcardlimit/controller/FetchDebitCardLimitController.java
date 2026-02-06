@@ -34,7 +34,7 @@ public class FetchDebitCardLimitController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<FetchDebitCardLimitResponse> getDebitCardLimits(
             @Valid @RequestBody FetchDebitCardLimitRequest request,
-            @RequestHeader(value = "apikey") String apikey,
+            @RequestHeader(value = "apikey", required = false) String apikey,
             @RequestHeader(value = "Authorization") String authorization) throws Exception {
 
         log.info("[FETCH DEBIT CARD LIMITS] Request received, Card ending with: ****{}", maskCardNumber(request.getDebitCardNumber()));

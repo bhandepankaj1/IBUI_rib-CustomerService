@@ -27,7 +27,7 @@ public class CardLimitController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<CardLimitResponse> getLimits(
             @Valid @RequestBody CardLimitRequest request,
-            @RequestHeader(value = "apikey") String apikey,
+            @RequestHeader(value = "apikey", required = false) String apikey,
             @RequestHeader(value = "Authorization") String authorization) throws Exception {
 
         log.info("[GET LIMITS] Request received, Card ending with: ****{}", maskCardNumber(request.getDebitCardNumber()));
@@ -44,7 +44,7 @@ public class CardLimitController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<UpdateCardLimitResponse> updateLimits(
             @Valid @RequestBody UpdateCardLimitRequest request,
-            @RequestHeader(value = "apikey") String apikey,
+            @RequestHeader(value = "apikey", required = false) String apikey,
             @RequestHeader(value = "Authorization") String authorization) throws Exception {
 
         log.info("[UPDATE LIMITS] Request received, Card ending with: ****{}", maskCardNumber(request.getDebitCardNumber()));
@@ -62,7 +62,7 @@ public class CardLimitController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<UpgradeCardResponse> upgradeCard(
             @Valid @RequestBody UpgradeCardRequest request,
-            @RequestHeader(value = "apikey") String apikey,
+            @RequestHeader(value = "apikey", required = false) String apikey,
             @RequestHeader(value = "Authorization") String authorization) throws Exception {
 
         log.info("[UPGRADE CARD] Request received, UserId: {}, BankId: {}", request.getUserId(), request.getBankId());

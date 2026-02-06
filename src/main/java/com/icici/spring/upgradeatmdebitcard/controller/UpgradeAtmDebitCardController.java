@@ -34,7 +34,7 @@ public class UpgradeAtmDebitCardController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<UpgradeAtmDebitCardResponse> upgradeAtmDebitCard(
             @Valid @RequestBody UpgradeAtmDebitCardRequest request,
-            @RequestHeader(value = "apikey") String apikey,
+            @RequestHeader(value = "apikey", required = false) String apikey,
             @RequestHeader(value = "Authorization") String authorization) throws Exception {
 
         log.info("[UPGRADE ATM DEBIT CARD] Request received, Card ending with: ****{}", maskCardNumber(request.getDebitCardNumber()));

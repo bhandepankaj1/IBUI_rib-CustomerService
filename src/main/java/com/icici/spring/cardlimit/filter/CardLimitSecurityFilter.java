@@ -50,16 +50,20 @@ public class CardLimitSecurityFilter extends OncePerRequestFilter {
             return;
         }
 
-        String apiKey = request.getHeader("apikey");
         String auth = request.getHeader("Authorization");
         String contentType = request.getHeader("Content-Type");
 
-        // Validate API Key
-        if (apiKey == null || !apiKey.equals(props.getApiKey())) {
-            log.warn("[CARD LIMIT FILTER] REJECTED - Invalid or missing API key from IP: {}", clientIp);
-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("Unauthorized: invalid apikey");
-            return;
+        // Validate API Key (only when configured)
+        if (props.isApiKeyConfigured()) {
+            String apiKey = request.getHeader("apikey");
+            if (apiKey == null || !apiKey.equals(props.getApiKey())) {
+                log.warn("[CARD LIMIT FILTER] REJECTED - Invalid or missing API key from IP: {}", clientIp);
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.getWriter().write("Unauthorized: invalid apikey");
+                return;
+            }
+        } else {
+            log.info("[CARD LIMIT FILTER] API key validation SKIPPED (not configured)");
         }
 
         // Validate Authorization header

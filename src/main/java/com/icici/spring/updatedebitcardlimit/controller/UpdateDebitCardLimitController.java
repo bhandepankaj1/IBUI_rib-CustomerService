@@ -34,7 +34,7 @@ public class UpdateDebitCardLimitController {
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<UpdateDebitCardLimitResponse> updateDebitCardLimits(
             @Valid @RequestBody UpdateDebitCardLimitRequest request,
-            @RequestHeader(value = "apikey") String apikey,
+            @RequestHeader(value = "apikey", required = false) String apikey,
             @RequestHeader(value = "Authorization") String authorization) throws Exception {
 
         log.info("[UPDATE DEBIT CARD LIMITS] Request received, Card ending with: ****{}", maskCardNumber(request.getDebitCardNumber()));

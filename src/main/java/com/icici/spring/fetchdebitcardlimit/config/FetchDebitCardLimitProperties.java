@@ -18,7 +18,6 @@ public class FetchDebitCardLimitProperties {
 
     private static final Logger log = LoggerFactory.getLogger(FetchDebitCardLimitProperties.class);
 
-    @NotBlank(message = "API Key cannot be blank")
     private String apiKey;
 
     private List<String> ipWhitelist;
@@ -43,10 +42,14 @@ public class FetchDebitCardLimitProperties {
         log.info("  DEH Base URL         : {}", dehBaseUrl);
         log.info("  DEH Get Limits Path  : {}", dehGetLimitsPath);
         log.info("  IP Whitelist         : {}", ipWhitelist);
-        log.info("  API Key Present      : {}", (apiKey != null && !apiKey.trim().isEmpty()) ? "YES" : "NO");
+        log.info("  API Key              : {}", isApiKeyConfigured() ? "ENABLED" : "DISABLED (no key configured)");
         log.info("  Public Key Present   : {}", (pubKeyRequest != null && !pubKeyRequest.trim().isEmpty()) ? "YES" : "NO");
         log.info("  Private Key Present  : {}", (privKeyResponse != null && !privKeyResponse.trim().isEmpty()) ? "YES" : "NO");
         log.info("========================================================================");
+    }
+
+    public boolean isApiKeyConfigured() {
+        return apiKey != null && !apiKey.trim().isEmpty();
     }
 
     public String getApiKey() {
