@@ -87,7 +87,9 @@ public class CardLimitService implements ICardLimitService {
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.TEXT_PLAIN);
-        headers.set("apikey", apikey);
+        if (apikey != null && !apikey.trim().isEmpty()) {
+            headers.set("apikey", apikey);
+        }
         headers.set("Authorization", auth);
 
         HttpEntity<String> entity = new HttpEntity<>(encryptedBody, headers);

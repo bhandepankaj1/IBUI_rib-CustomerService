@@ -34,18 +34,47 @@ public class UpdateDebitCardLimitService implements IUpdateDebitCardLimitService
     }
 
     @Override
-    public UpdateDebitCardLimitResponse updateDebitCardLimits(UpdateDebitCardLimitRequest request, String apikey, String authorization) throws Exception {
-        log.info("[UPDATE DEBIT CARD LIMITS SERVICE] Processing updateDebitCardLimits request");
+    public UpdateDebitCardLimitResponse updateDebitCardLimits(String encryptedRequest, String apikey, String authorization) throws Exception {
+        log.info("[UPDATE DEBIT CARD LIMITS SERVICE] Processing encrypted request");
 
-        String plainJson = mapper.writeValueAsString(request);
+        // Step 1: Decrypt the incoming request from UI
+        String plainJson = UpdateDebitCardLimitCryptoUtil.decryptPayload(encryptedRequest, props.getPrivKeyResponse());
+        log.info("[UPDATE DEBIT CARD LIMITS SERVICE] Request decrypted successfully");
+
+        // Step 2: Deserialize to request POJO
+        UpdateDebitCardLimitRequest request = mapper.readValue(plainJson, UpdateDebitCardLimitRequest.class);
+        log.info("[UPDATE DEBIT CARD LIMITS SERVICE] Request deserialized - UserId: {}, BankId: {}", request.getUserId(), request.getBankId());
+
+        // Step 3: Validate required fields
+        validateRequest(request);
+
+        // Step 4: Continue with existing flow - serialize back to JSON for DEH encryption
+        String requestJson = mapper.writeValueAsString(request);
         String dehUrl = props.getDehBaseUrl() + props.getDehUpdateLimitsPath();
         log.info("[UPDATE DEBIT CARD LIMITS SERVICE] DEH URL: {}", dehUrl);
 
-        String responseJson = callDeh(plainJson, dehUrl, apikey, authorization);
+        String responseJson = callDeh(requestJson, dehUrl, apikey, authorization);
 
         UpdateDebitCardLimitResponse response = mapper.readValue(responseJson, UpdateDebitCardLimitResponse.class);
         log.info("[UPDATE DEBIT CARD LIMITS SERVICE] UpdateDebitCardLimitResponse deserialized successfully");
         return response;
+    }
+
+    private void validateRequest(UpdateDebitCardLimitRequest request) {
+        StringBuilder errors = new StringBuilder();
+        if (isBlank(request.getUserId())) errors.append("userId is mandatory; ");
+        if (isBlank(request.getBankId())) errors.append("bankId is mandatory; ");
+        if (isBlank(request.getAccountNumber())) errors.append("accountNumber is mandatory; ");
+        if (isBlank(request.getDebitCardNumber())) errors.append("debitCardNumber is mandatory; ");
+        if (isBlank(request.getLimitChange())) errors.append("limitChange is mandatory; ");
+        if (isBlank(request.getTypeOflimit())) errors.append("typeOflimit is mandatory; ");
+        if (errors.length() > 0) {
+            throw new IllegalArgumentException("Validation failed: " + errors.toString().trim());
+        }
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     private String callDeh(String plainJson, String dehUrl, String apikey, String authorization) throws Exception {
@@ -56,7 +85,9 @@ public class UpdateDebitCardLimitService implements IUpdateDebitCardLimitService
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.TEXT_PLAIN);
-        headers.set("apikey", apikey);
+        if (apikey != null && !apikey.trim().isEmpty()) {
+            headers.set("apikey", apikey);
+        }
         headers.set("Authorization", authorization);
 
         HttpEntity<String> entity = new HttpEntity<>(encryptedBody, headers);

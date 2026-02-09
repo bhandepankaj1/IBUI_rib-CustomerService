@@ -3,7 +3,7 @@ package com.icici.spring.fetchdebitcardlimit.dto;
 import javax.validation.constraints.NotBlank;
 
 public class FetchDebitCardLimitRequest {
-
+//=====================================================
     @NotBlank(message = "userId is mandatory")
     private String userId;
 
@@ -15,6 +15,7 @@ public class FetchDebitCardLimitRequest {
 
     @NotBlank(message = "debitCardNumber is mandatory")
     private String debitCardNumber;
+//=====================================================
 
     public String getUserId() {
         return userId;

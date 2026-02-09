@@ -1,7 +1,6 @@
 package com.icici.spring.model;
 
 import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -92,18 +91,16 @@ public class UpdatePrimaryAccountResponse {
         return doNotDisturbTimeForAlertsStartTime;
     }
 
-    public void setDoNotDisturbTimeForAlertsStartTime(
-            CodeReferenceDetails doNotDisturbTimeForAlertsStartTime) {
-        this.doNotDisturbTimeForAlertsStartTime = doNotDisturbTimeForAlertsStartTime;
+    public void setDoNotDisturbTimeForAlertsStartTime(CodeReferenceDetails val) {
+        this.doNotDisturbTimeForAlertsStartTime = val;
     }
 
     public CodeReferenceDetails getDoNotDisturbTimeForAlertsEndTime() {
         return doNotDisturbTimeForAlertsEndTime;
     }
 
-    public void setDoNotDisturbTimeForAlertsEndTime(
-            CodeReferenceDetails doNotDisturbTimeForAlertsEndTime) {
-        this.doNotDisturbTimeForAlertsEndTime = doNotDisturbTimeForAlertsEndTime;
+    public void setDoNotDisturbTimeForAlertsEndTime(CodeReferenceDetails val) {
+        this.doNotDisturbTimeForAlertsEndTime = val;
     }
 
     public CodeReferenceDetails getUserAlertRegistrationFlag() {

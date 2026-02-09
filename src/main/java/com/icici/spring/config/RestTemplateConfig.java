@@ -8,13 +8,13 @@ import org.springframework.web.client.RestTemplate;
 
 @Configuration
 public class RestTemplateConfig {
-
+//=======================================================
     @Value("${connectTimeout}")
     private Integer connectTimeout;
 
     @Value("${readTimeout}")
     private Integer readTimeout;
-
+//=======================================================
     @Bean
     public RestTemplate restTemplate() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
@@ -23,4 +23,5 @@ public class RestTemplateConfig {
 
         return new RestTemplate(factory);
     }
+//=======================================================
 }

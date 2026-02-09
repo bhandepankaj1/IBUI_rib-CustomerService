@@ -10,11 +10,8 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.icici.spring.upgradeatmdebitcard.dto.UpgradeAtmDebitCardRequest;
 import com.icici.spring.upgradeatmdebitcard.dto.UpgradeAtmDebitCardResponse;
 import com.icici.spring.upgradeatmdebitcard.service.IUpgradeAtmDebitCardService;
-
-import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/v2/servicerequest/banks/users")
@@ -30,28 +27,18 @@ public class UpgradeAtmDebitCardController {
     }
 
     @PostMapping(value = "/corpservicerequests/corpcustomdebitcards/upgraderequest",
-            consumes = MediaType.APPLICATION_JSON_VALUE,
+            consumes = MediaType.TEXT_PLAIN_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<UpgradeAtmDebitCardResponse> upgradeAtmDebitCard(
-            @Valid @RequestBody UpgradeAtmDebitCardRequest request,
+            @RequestBody String encryptedRequest,
             @RequestHeader(value = "apikey", required = false) String apikey,
             @RequestHeader(value = "Authorization") String authorization) throws Exception {
 
-        log.info("[UPGRADE ATM DEBIT CARD] Request received, Card ending with: ****{}", maskCardNumber(request.getDebitCardNumber()));
-        log.info("[UPGRADE ATM DEBIT CARD] UserId: {}, BankId: {}", request.getUserId(), request.getBankId());
-        log.info("[UPGRADE ATM DEBIT CARD] DebitCardType: {}, Mode: {}", request.getDebitCardType(), request.getMode());
-        log.info("[UPGRADE ATM DEBIT CARD] TypeOfAddress: {}", request.getTypeOfAddress());
+        log.info("[UPGRADE ATM DEBIT CARD] Encrypted request received, size: {} chars", encryptedRequest.length());
 
-        UpgradeAtmDebitCardResponse response = service.upgradeAtmDebitCard(request, apikey, authorization);
+        UpgradeAtmDebitCardResponse response = service.upgradeAtmDebitCard(encryptedRequest, apikey, authorization);
 
-        log.info("[UPGRADE ATM DEBIT CARD] Response received successfully, RequestRefNo: {}", response.getRequestRefNo());
+        log.info("[UPGRADE ATM DEBIT CARD] Response received successfully");
         return ResponseEntity.ok(response);
-    }
-
-    private String maskCardNumber(String cardNumber) {
-        if (cardNumber == null || cardNumber.length() < 4) {
-            return "N/A";
-        }
-        return cardNumber.substring(cardNumber.length() - 4);
     }
 }

@@ -43,23 +43,19 @@ public class DehApiGatewayEncryptionDecryption {
 	@Autowired
 	private Gson gson;
 
-	@Value("${icici.request.encryption.publicKey}")
+	@Value("${icici.request.encryption.publicKey:}")
 	private String publicKeyRequest;
 
-	@Value("${icici.response.encryption.privateKey}")
+	@Value("${icici.response.encryption.privateKey:}")
 	private String privateKeyResponse;
 
 	public String encryptPayload(String request) throws AccountNotFoundException {
-
 		String apiRequestJsonString = null;
-
 		try {
 			LOGGER.debug("request before encrypting : " + request);
 
 			byte[] decodedPublicKeyForRequest = Base64.getDecoder().decode(publicKeyRequest);
-
 			X509EncodedKeySpec keySpec = new X509EncodedKeySpec(decodedPublicKeyForRequest);
-
 			KeyFactory keyFactory = KeyFactory.getInstance("RSA");
 			PublicKey publicKeyForRequest = keyFactory.generatePublic(keySpec);
 
@@ -111,9 +107,7 @@ public class DehApiGatewayEncryptionDecryption {
 		String decryptedData = null;
 
 		try {
-			APIGatewayRequestResponseObject gatewayResponse = gson.fromJson(response,
-					APIGatewayRequestResponseObject.class);
-
+			APIGatewayRequestResponseObject gatewayResponse = gson.fromJson(response, APIGatewayRequestResponseObject.class);
 			byte[] decodedPrivateKeyForResponse = Base64.getDecoder().decode(privateKeyResponse);
 
 			KeyFactory keyFactory = KeyFactory.getInstance("RSA");
@@ -156,7 +150,6 @@ public class DehApiGatewayEncryptionDecryption {
 
 		String randomNo = null;
 		String alphaNumericString = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" + "0123456789" + "abcdefghijklmnopqrstuvwxyz";
-
 		StringBuilder sb = new StringBuilder(16);
 
 		for (int i = 0; i < 16; i++) {

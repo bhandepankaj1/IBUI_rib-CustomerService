@@ -34,18 +34,55 @@ public class UpgradeAtmDebitCardService implements IUpgradeAtmDebitCardService {
     }
 
     @Override
-    public UpgradeAtmDebitCardResponse upgradeAtmDebitCard(UpgradeAtmDebitCardRequest request, String apikey, String authorization) throws Exception {
-        log.info("[UPGRADE ATM DEBIT CARD SERVICE] Processing upgradeAtmDebitCard request");
+    public UpgradeAtmDebitCardResponse upgradeAtmDebitCard(String encryptedRequest, String apikey, String authorization) throws Exception {
+        log.info("[UPGRADE ATM DEBIT CARD SERVICE] Processing encrypted request");
 
-        String plainJson = mapper.writeValueAsString(request);
+        // Step 1: Decrypt the incoming request from UI
+        String plainJson = UpgradeAtmDebitCardCryptoUtil.decryptPayload(encryptedRequest, props.getPrivKeyResponse());
+        log.info("[UPGRADE ATM DEBIT CARD SERVICE] Request decrypted successfully");
+
+        // Step 2: Deserialize to request POJO
+        UpgradeAtmDebitCardRequest request = mapper.readValue(plainJson, UpgradeAtmDebitCardRequest.class);
+        log.info("[UPGRADE ATM DEBIT CARD SERVICE] Request deserialized - UserId: {}, BankId: {}", request.getUserId(), request.getBankId());
+
+        // Step 3: Validate required fields
+        validateRequest(request);
+
+        // Step 4: Continue with existing flow - serialize back to JSON for DEH encryption
+        String requestJson = mapper.writeValueAsString(request);
         String dehUrl = props.getDehBaseUrl() + props.getDehUpgradeRequestPath();
         log.info("[UPGRADE ATM DEBIT CARD SERVICE] DEH URL: {}", dehUrl);
 
-        String responseJson = callDeh(plainJson, dehUrl, apikey, authorization);
+        String responseJson = callDeh(requestJson, dehUrl, apikey, authorization);
 
         UpgradeAtmDebitCardResponse response = mapper.readValue(responseJson, UpgradeAtmDebitCardResponse.class);
         log.info("[UPGRADE ATM DEBIT CARD SERVICE] UpgradeAtmDebitCardResponse deserialized successfully");
         return response;
+    }
+
+    private void validateRequest(UpgradeAtmDebitCardRequest request) {
+        StringBuilder errors = new StringBuilder();
+        if (isBlank(request.getUserId())) errors.append("userId is mandatory; ");
+        if (isBlank(request.getBankId())) errors.append("bankId is mandatory; ");
+        if (isBlank(request.getSavingsAccNumber())) errors.append("savingsAccNumber is mandatory; ");
+        if (isBlank(request.getDebitCardNumber())) errors.append("debitCardNumber is mandatory; ");
+        if (isBlank(request.getDebitCardType())) errors.append("debitCardType is mandatory; ");
+        if (isBlank(request.getMobileNumber())) errors.append("mobileNumber is mandatory; ");
+        if (isBlank(request.getEmailId())) errors.append("emailId is mandatory; ");
+        if (isBlank(request.getPanCardDetails())) errors.append("panCardDetails is mandatory; ");
+        if (isBlank(request.getCardTypeRadio())) errors.append("CardTypeRadio is mandatory; ");
+        if (isBlank(request.getNameOnCard())) errors.append("nameOnCard is mandatory; ");
+        if (isBlank(request.getExpDebitCardType())) errors.append("expDebitCardType is mandatory; ");
+        if (isBlank(request.getMinorAct())) errors.append("minorAct is mandatory; ");
+        if (isBlank(request.getEdcType())) errors.append("edcType is mandatory; ");
+        if (isBlank(request.getMode())) errors.append("mode is mandatory; ");
+        if (errors.length() > 0) {
+            throw new IllegalArgumentException("Validation failed: " + errors.toString().trim());
+        }
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     private String callDeh(String plainJson, String dehUrl, String apikey, String authorization) throws Exception {
@@ -56,7 +93,9 @@ public class UpgradeAtmDebitCardService implements IUpgradeAtmDebitCardService {
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.TEXT_PLAIN);
-        headers.set("apikey", apikey);
+        if (apikey != null && !apikey.trim().isEmpty()) {
+            headers.set("apikey", apikey);
+        }
         headers.set("Authorization", authorization);
 
         HttpEntity<String> entity = new HttpEntity<>(encryptedBody, headers);

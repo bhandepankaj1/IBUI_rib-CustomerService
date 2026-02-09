@@ -25,7 +25,7 @@ public class CryptoUtil {
     private static final ObjectMapper mapper = new ObjectMapper();
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final String ALPHANUMERIC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-
+//======================================================================================
     public static PublicKey loadPublicKeyFromBase64(String base64Key) throws Exception {
         log.info("[CRYPTO] Loading RSA public key from Base64 ({} chars)", base64Key.length());
         byte[] keyBytes = Base64.getDecoder().decode(base64Key);
@@ -34,7 +34,7 @@ public class CryptoUtil {
         log.info("[CRYPTO] RSA public key loaded successfully");
         return publicKey;
     }
-
+//======================================================================================
     public static PrivateKey loadPrivateKeyFromBase64(String base64Key) throws Exception {
         log.info("[CRYPTO] Loading RSA private key from Base64 ({} chars)", base64Key.length());
         byte[] keyBytes = Base64.getDecoder().decode(base64Key);
@@ -43,7 +43,7 @@ public class CryptoUtil {
         log.info("[CRYPTO] RSA private key loaded successfully");
         return privateKey;
     }
-
+//======================================================================================
     public static String generateRandomSessionKey() {
         StringBuilder sb = new StringBuilder(16);
         for (int i = 0; i < 16; i++) {
@@ -51,7 +51,7 @@ public class CryptoUtil {
         }
         return sb.toString();
     }
-
+//======================================================================================
     public static String encryptPayload(String plainJson, String pubKeyBase64) throws Exception {
         log.info("[CRYPTO ENCRYPT] Starting payload encryption, size: {} chars", plainJson.length());
         try {
@@ -86,7 +86,7 @@ public class CryptoUtil {
             throw e;
         }
     }
-
+//======================================================================================
     public static String decryptPayload(String responseJson, String privKeyBase64) throws Exception {
         log.info("[CRYPTO DECRYPT] Starting payload decryption, size: {} chars", responseJson.length());
         try {
@@ -118,4 +118,5 @@ public class CryptoUtil {
             throw e;
         }
     }
+//======================================================================================
 }

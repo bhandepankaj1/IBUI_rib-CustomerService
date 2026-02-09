@@ -13,8 +13,7 @@ public class AccountNotFoundErrorResponse {
     public AccountNotFoundErrorResponse() {
     }
 
-    public AccountNotFoundErrorResponse(String message_type, String messageCode,
-                                        String messageDesc, String nameSpaceInfo) {
+    public AccountNotFoundErrorResponse(String message_type, String messageCode, String messageDesc, String nameSpaceInfo) {
         this.message_type = message_type;
         this.messageCode = messageCode;
         this.messageDesc = messageDesc;

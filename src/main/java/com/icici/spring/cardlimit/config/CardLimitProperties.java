@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
 
 import javax.annotation.PostConstruct;
-import javax.validation.constraints.NotBlank;
 
 @Component
 @Validated
@@ -22,22 +21,16 @@ public class CardLimitProperties {
 
     private List<String> ipWhitelist;
 
-    @NotBlank(message = "DEH base URL cannot be blank")
     private String dehBaseUrl;
 
-    @NotBlank(message = "DEH get-limits path cannot be blank")
     private String dehGetLimitsPath;
 
-    @NotBlank(message = "DEH update-limits path cannot be blank")
     private String dehUpdateLimitsPath;
 
-    @NotBlank(message = "DEH upgrade-card path cannot be blank")
     private String dehUpgradeCardPath;
 
-    @NotBlank(message = "Public key for request encryption cannot be blank")
     private String pubKeyRequest;
 
-    @NotBlank(message = "Private key for response decryption cannot be blank")
     private String privKeyResponse;
 
     @PostConstruct
@@ -54,6 +47,11 @@ public class CardLimitProperties {
         log.info("  Public Key Present   : {}", (pubKeyRequest != null && !pubKeyRequest.trim().isEmpty()) ? "YES" : "NO");
         log.info("  Private Key Present  : {}", (privKeyResponse != null && !privKeyResponse.trim().isEmpty()) ? "YES" : "NO");
         log.info("========================================================================");
+    }
+
+    public boolean isDehConfigured() {
+        return dehBaseUrl != null && !dehBaseUrl.trim().isEmpty()
+                && !dehBaseUrl.contains("PLACEHOLDER");
     }
 
     public boolean isApiKeyConfigured() {

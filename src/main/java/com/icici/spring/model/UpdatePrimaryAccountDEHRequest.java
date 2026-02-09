@@ -28,7 +28,63 @@ public class UpdatePrimaryAccountDEHRequest {
         return userId;
     }
 
-    public void setUserId(String userId) {
+    public String getCalendarType() {
+		return calendarType;
+	}
+
+	public void setCalendarType(String calendarType) {
+		this.calendarType = calendarType;
+	}
+
+	public String getDateFormat() {
+		return dateFormat;
+	}
+
+	public void setDateFormat(String dateFormat) {
+		this.dateFormat = dateFormat;
+	}
+
+	public String getAmountFormat() {
+		return amountFormat;
+	}
+
+	public void setAmountFormat(String amountFormat) {
+		this.amountFormat = amountFormat;
+	}
+
+	public String getLanguage() {
+		return language;
+	}
+
+	public void setLanguage(String language) {
+		this.language = language;
+	}
+
+	public String getPrimaryAccountNumber() {
+		return primaryAccountNumber;
+	}
+
+	public void setPrimaryAccountNumber(String primaryAccountNumber) {
+		this.primaryAccountNumber = primaryAccountNumber;
+	}
+
+	public String getNickName() {
+		return nickName;
+	}
+
+	public void setNickName(String nickName) {
+		this.nickName = nickName;
+	}
+
+	public String getAccountFormat() {
+		return accountFormat;
+	}
+
+	public void setAccountFormat(String accountFormat) {
+		this.accountFormat = accountFormat;
+	}
+
+	public void setUserId(String userId) {
         this.userId = userId;
     }
 

@@ -36,21 +36,13 @@ public class BankAccountLoggingAspect {
             long duration = endTime - startTime;
 
             if (duration > 5000) {
-                LOGGER.debug("Exceeded 5 seconds to complete API - "
-                        + joinPoint.getSignature().getName()
-                        + " and total time taken is " + duration + " milliseconds");
+                LOGGER.debug("Exceeded 5 seconds to complete API - " + joinPoint.getSignature().getName() + " and total time taken is " + duration + " milliseconds");
             } else {
-                LOGGER.debug("Time Taken to complete API - "
-                        + joinPoint.getSignature().getName()
-                        + " is " + duration + " milliseconds");
+                LOGGER.debug("Time Taken to complete API - " + joinPoint.getSignature().getName() + " is " + duration + " milliseconds");
             }
-
             return result;
-
         } catch (IllegalArgumentException e) {
-            LOGGER.error("Illegal argument: {} in {}()",
-                    Arrays.toString(joinPoint.getArgs()),
-                    joinPoint.getSignature().getName());
+			LOGGER.error("Illegal argument: {} in {}()", Arrays.toString(joinPoint.getArgs()), joinPoint.getSignature().getName());
             throw e;
         }
     }

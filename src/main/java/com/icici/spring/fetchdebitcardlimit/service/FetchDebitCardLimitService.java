@@ -34,18 +34,45 @@ public class FetchDebitCardLimitService implements IFetchDebitCardLimitService {
     }
 
     @Override
-    public FetchDebitCardLimitResponse getDebitCardLimits(FetchDebitCardLimitRequest request, String apikey, String authorization) throws Exception {
-        log.info("[FETCH DEBIT CARD LIMITS SERVICE] Processing getDebitCardLimits request");
+    public FetchDebitCardLimitResponse getDebitCardLimits(String encryptedRequest, String apikey, String authorization) throws Exception {
+        log.info("[FETCH DEBIT CARD LIMITS SERVICE] Processing encrypted request");
 
-        String plainJson = mapper.writeValueAsString(request);
+        // Step 1: Decrypt the incoming request from UI
+        String plainJson = FetchDebitCardLimitCryptoUtil.decryptPayload(encryptedRequest, props.getPrivKeyResponse());
+        log.info("[FETCH DEBIT CARD LIMITS SERVICE] Request decrypted successfully");
+
+        // Step 2: Deserialize to request POJO
+        FetchDebitCardLimitRequest request = mapper.readValue(plainJson, FetchDebitCardLimitRequest.class);
+        log.info("[FETCH DEBIT CARD LIMITS SERVICE] Request deserialized - UserId: {}, BankId: {}", request.getUserId(), request.getBankId());
+
+        // Step 3: Validate required fields
+        validateRequest(request);
+
+        // Step 4: Continue with existing flow - serialize back to JSON for DEH encryption
+        String requestJson = mapper.writeValueAsString(request);
         String dehUrl = props.getDehBaseUrl() + props.getDehGetLimitsPath();
         log.info("[FETCH DEBIT CARD LIMITS SERVICE] DEH URL: {}", dehUrl);
 
-        String responseJson = callDeh(plainJson, dehUrl, apikey, authorization);
+        String responseJson = callDeh(requestJson, dehUrl, apikey, authorization);
 
         FetchDebitCardLimitResponse response = mapper.readValue(responseJson, FetchDebitCardLimitResponse.class);
         log.info("[FETCH DEBIT CARD LIMITS SERVICE] FetchDebitCardLimitResponse deserialized successfully");
         return response;
+    }
+
+    private void validateRequest(FetchDebitCardLimitRequest request) {
+        StringBuilder errors = new StringBuilder();
+        if (isBlank(request.getUserId())) errors.append("userId is mandatory; ");
+        if (isBlank(request.getBankId())) errors.append("bankId is mandatory; ");
+        if (isBlank(request.getAccountNumber())) errors.append("accountNumber is mandatory; ");
+        if (isBlank(request.getDebitCardNumber())) errors.append("debitCardNumber is mandatory; ");
+        if (errors.length() > 0) {
+            throw new IllegalArgumentException("Validation failed: " + errors.toString().trim());
+        }
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     private String callDeh(String plainJson, String dehUrl, String apikey, String authorization) throws Exception {
@@ -56,7 +83,9 @@ public class FetchDebitCardLimitService implements IFetchDebitCardLimitService {
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.TEXT_PLAIN);
-        headers.set("apikey", apikey);
+        if (apikey != null && !apikey.trim().isEmpty()) {
+            headers.set("apikey", apikey);
+        }
         headers.set("Authorization", authorization);
 
         HttpEntity<String> entity = new HttpEntity<>(encryptedBody, headers);

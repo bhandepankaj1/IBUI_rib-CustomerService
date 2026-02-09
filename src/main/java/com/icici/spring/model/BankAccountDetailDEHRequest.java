@@ -17,18 +17,111 @@ public class BankAccountDetailDEHRequest {
     private String transactionRemarks;
     private String amountType;
 
+    public BankAccountDetailDEHRequest() {
+    }
+
     public BankAccountDetailDEHRequest(BankAccountDetailRequest request) {
         this.bankId = request.getBankId();
         this.userId = request.getUserId();
     }
 
-    public BankAccountDetailDEHRequest(String bankId, String userId, String referenceId) {
-        this.bankId = bankId;
-        this.userId = userId;
-        this.referenceId = referenceId;
-    }
+    public String getAccountType() {
+		return accountType;
+	}
 
-    public String getBankId() {
+	public void setAccountType(String accountType) {
+		this.accountType = accountType;
+	}
+
+	public String getCustomerId() {
+		return customerId;
+	}
+
+	public void setCustomerId(String customerId) {
+		this.customerId = customerId;
+	}
+
+	public String getAccountId() {
+		return accountId;
+	}
+
+	public void setAccountId(String accountId) {
+		this.accountId = accountId;
+	}
+
+	public String getReferenceId() {
+		return referenceId;
+	}
+
+	public void setReferenceId(String referenceId) {
+		this.referenceId = referenceId;
+	}
+
+	public String getCustomerIdAcctIdString() {
+		return customerIdAcctIdString;
+	}
+
+	public void setCustomerIdAcctIdString(String customerIdAcctIdString) {
+		this.customerIdAcctIdString = customerIdAcctIdString;
+	}
+
+	public String getTransactionPeriod() {
+		return transactionPeriod;
+	}
+
+	public void setTransactionPeriod(String transactionPeriod) {
+		this.transactionPeriod = transactionPeriod;
+	}
+
+	public String getTransactionValue() {
+		return transactionValue;
+	}
+
+	public void setTransactionValue(String transactionValue) {
+		this.transactionValue = transactionValue;
+	}
+
+	public TransactionDate getTransactionDate() {
+		return transactionDate;
+	}
+
+	public void setTransactionDate(TransactionDate transactionDate) {
+		this.transactionDate = transactionDate;
+	}
+
+	public Amount getAmount() {
+		return amount;
+	}
+
+	public void setAmount(Amount amount) {
+		this.amount = amount;
+	}
+
+	public InstrumentId getInstrumentId() {
+		return instrumentId;
+	}
+
+	public void setInstrumentId(InstrumentId instrumentId) {
+		this.instrumentId = instrumentId;
+	}
+
+	public String getTransactionRemarks() {
+		return transactionRemarks;
+	}
+
+	public void setTransactionRemarks(String transactionRemarks) {
+		this.transactionRemarks = transactionRemarks;
+	}
+
+	public String getAmountType() {
+		return amountType;
+	}
+
+	public void setAmountType(String amountType) {
+		this.amountType = amountType;
+	}
+
+	public String getBankId() {
         return bankId;
     }
 

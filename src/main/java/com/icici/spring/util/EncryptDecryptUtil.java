@@ -13,14 +13,11 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.SecretKeySpec;
 
 public class EncryptDecryptUtil {
-
     private Cipher c;
     private static String SALgorithm;
     private static Key encryptDecryptKey;
 
-    public EncryptDecryptUtil(String sMasterKey)
-            throws NoSuchAlgorithmException, NoSuchPaddingException, InvalidKeyException {
-
+    public EncryptDecryptUtil(String sMasterKey) throws NoSuchAlgorithmException, NoSuchPaddingException, InvalidKeyException {
         String sKey = null;
         SALgorithm = "AES";
         sKey = sMasterKey.trim();
@@ -34,38 +31,27 @@ public class EncryptDecryptUtil {
         c = Cipher.getInstance(SALgorithm);
     }
 
-    public String encrypt(String stringToEncrypt)
-            throws InvalidKeyException, IllegalStateException,
-                   IllegalBlockSizeException, BadPaddingException {
-
+    public String encrypt(String stringToEncrypt) throws InvalidKeyException, IllegalStateException, IllegalBlockSizeException, BadPaddingException {
         System.out.println("stringToEncrypt : " + stringToEncrypt);
-
         c.init(1, encryptDecryptKey);
         byte[] byteCipherText = c.doFinal(stringToEncrypt.getBytes());
         String sEncString = Base64.getEncoder().encodeToString(byteCipherText);
         sEncString = sEncString.replaceAll("\n", "");
         sEncString = sEncString.replaceAll("\r", "");
-
         return sEncString;
     }
 
-    public String decrypt(String stringToDecrypt)
-            throws InvalidKeyException, IOException,
-                   IllegalStateException, IllegalBlockSizeException, BadPaddingException {
-
+    public String decrypt(String stringToDecrypt) throws InvalidKeyException, IOException, IllegalStateException, IllegalBlockSizeException, BadPaddingException {
         System.out.println("stringToDecrypt : " + stringToDecrypt);
-
         c.init(2, encryptDecryptKey);
         byte[] cipherText = (byte[]) null;
-        byte[] clearText = Base64.getDecoder()
-                .decode(replaceSpecialChars(stringToDecrypt));
+        byte[] clearText = Base64.getDecoder().decode(replaceSpecialChars(stringToDecrypt));
         cipherText = c.doFinal(clearText);
 
         return bytes2String(cipherText);
     }
 
     private String bytes2String(byte[] bytes) {
-
         StringBuffer stringBuffer = new StringBuffer();
         for (int i = 0; i < bytes.length; i++) {
             stringBuffer.append((char) bytes[i]);
@@ -76,7 +62,6 @@ public class EncryptDecryptUtil {
     }
 
     private String replaceSpecialChars(String str) {
-
         StringBuffer sb = new StringBuffer();
         String ch = "";
         for (int i = 0; i < str.length(); ++i) {

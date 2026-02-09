@@ -4,6 +4,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.fasterxml.jackson.core.JsonGenerationException;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -11,6 +14,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class JSONUtils {
 
+	public static final Logger logger = LoggerFactory.getLogger(JSONUtils.class);
+	
     static ObjectMapper mapper = new ObjectMapper();
 
     public static String toJSON(Object o) {

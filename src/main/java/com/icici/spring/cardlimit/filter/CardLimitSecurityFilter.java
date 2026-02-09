@@ -37,8 +37,7 @@ public class CardLimitSecurityFilter extends OncePerRequestFilter {
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-            throws ServletException, IOException {
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
         String clientIp = extractClientIp(request);
         log.info("[CARD LIMIT FILTER] Incoming: {} {} from IP: {}", request.getMethod(), request.getRequestURI(), clientIp);

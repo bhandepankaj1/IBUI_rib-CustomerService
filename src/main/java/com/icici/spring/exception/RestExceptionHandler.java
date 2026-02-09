@@ -5,11 +5,13 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -25,89 +27,76 @@ import com.icici.spring.service.BankServiceConstant;
 @ControllerAdvice
 public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
-    private final Logger LOGGER = LoggerFactory.getLogger(this.getClass());
+	private final Logger LOGGER = LoggerFactory.getLogger(this.getClass());
 
-    @ExceptionHandler(AccountNotFoundException.class)
-    public final ResponseEntity<ErrorResponse> handleUserNotFoundException(
-            AccountNotFoundException e, WebRequest request) {
+	@Value("${serviceUnavailableMsg}")
+	private String serviceUnavailableMsg;
 
-        String messageResponse = e.getMessage();
-        String correlationId = e.getCorelationId();
+	@Value("${gatewayTimeoutMsg}")
+	private String gatewayTimeoutMsg;
 
-        ErrorResponse response = new Gson().fromJson(messageResponse, ErrorResponse.class);
-        LOGGER.debug("Error response coming from DEH --- " + response);
+	@ExceptionHandler(AccountNotFoundException.class)
+	public final ResponseEntity<ErrorResponse> handleUserNotFoundException(AccountNotFoundException e, WebRequest request) {
+		String messageResponse = e.getMessage();
+		String corelationId = e.getCorelationId();
 
-        HttpHeaders dehHeaders = new HttpHeaders();
-        dehHeaders.setContentType(MediaType.APPLICATION_JSON);
-        dehHeaders.add("ChannelContext", messageResponse);
-        dehHeaders.add(BankServiceConstant.CORRELATION_ID, correlationId);
+		ErrorResponse response = new Gson().fromJson(messageResponse, ErrorResponse.class);
+		LOGGER.debug("Error response coming from DEH --" + response);
 
-        LOGGER.debug("Message Response ----- " + messageResponse);
-        LOGGER.debug("Correlation Response ----- " + correlationId);
+		HttpHeaders dehHeaders = new HttpHeaders();
+		dehHeaders.setContentType(MediaType.APPLICATION_JSON);
+		dehHeaders.add(BankServiceConstant.CHANNEL_CONTEXT, messageResponse);
+		dehHeaders.add(BankServiceConstant.CORELEATION_ID, corelationId);
 
-        return new ResponseEntity<>(response, dehHeaders, HttpStatus.NOT_FOUND);
-    }
+		LOGGER.debug("Message Reponse ----" + messageResponse);
+		LOGGER.debug("CorelationId Reponse ----" + corelationId);
 
-    @ExceptionHandler(BankAccountServerException.class)
-    public final ResponseEntity<ServerExceptionResponse> handleServerException(
-            BankAccountServerException e, WebRequest request) {
+		return new ResponseEntity<>(response, dehHeaders, HttpStatus.NOT_FOUND);
+	}
 
-        String correlationId = e.getCorelationId();
-        ServerExceptionResponse response =
-                new ServerExceptionResponse(e.getMessage(), e.getLocalizedMessage(), e.getStatusCode());
+	@ExceptionHandler(BankAccountServerException.class)
+	public final ResponseEntity<ServerExceptionResponse> handleServerException(BankAccountServerException e, WebRequest request) {
+		String corelationId = e.getCorelationId();
+		ServerExceptionResponse response = new ServerExceptionResponse(e.getMessage(), e.getLocalizedMessage(), e.getStatusCode());
 
-        HttpHeaders dehHeaders = new HttpHeaders();
-        dehHeaders.setContentType(MediaType.APPLICATION_JSON);
-        dehHeaders.add(BankServiceConstant.CORRELATION_ID, correlationId);
+		HttpHeaders dehHeaders = new HttpHeaders();
+		dehHeaders.setContentType(MediaType.APPLICATION_JSON);
+		dehHeaders.add(BankServiceConstant.CORELEATION_ID, corelationId);
 
-        if (e.getStatusCode() == 503) {
-            response.setCause("Server currently unable to handle the request due to a temporary overloading or maintenance");
-            return new ResponseEntity<>(response, dehHeaders, HttpStatus.SERVICE_UNAVAILABLE);
-        } else if (e.getStatusCode() == 504) {
-            response.setCause("The server did not receive a timely response from the upstream server specified by the request URL");
-            return new ResponseEntity<>(response, dehHeaders, HttpStatus.GATEWAY_TIMEOUT);
-        } else {
-            response.setCause("System ran into problem");
-            return new ResponseEntity<>(response, dehHeaders, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
+		if (e.getCorelationId() != null && e.getStatusCode() == 503) {
+			response.setCause(serviceUnavailableMsg);
+			return new ResponseEntity<>(response, dehHeaders, HttpStatus.SERVICE_UNAVAILABLE);
+		} else {
+			response.setCause(gatewayTimeoutMsg);
+			return new ResponseEntity<>(response, dehHeaders, HttpStatus.GATEWAY_TIMEOUT);
+		}
+	}
 
-    @ExceptionHandler(BankAccountSocketException.class)
-    public final ResponseEntity<?> handleGeneralException(
-            BankAccountSocketException e, WebRequest request) {
+	@ExceptionHandler(BankAccountSocketException.class)
+	public final ResponseEntity<?> handleGeneralException(BankAccountSocketException e, WebRequest request) {
+		ServerExceptionResponse response = new ServerExceptionResponse(e.getMessage(), e.getLocalizedMessage(), null);
+		HttpHeaders dehHeaders = new HttpHeaders();
+		dehHeaders.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(response, dehHeaders, HttpStatus.GATEWAY_TIMEOUT);
+	}
 
-        ServerExceptionResponse response =
-                new ServerExceptionResponse(e.getMessage(), e.getLocalizedMessage(), null);
+	@Override
+	public final ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+		ResponseEntity<Object> responseEntity = null;
+		LOGGER.error("handleMethodArgumentNotValid : " + ex);
 
-        HttpHeaders dehHeaders = new HttpHeaders();
-        dehHeaders.setContentType(MediaType.APPLICATION_JSON);
+		List<FieldValidationModel> list = new ArrayList<>();
 
-        return new ResponseEntity<>(response, dehHeaders, HttpStatus.GATEWAY_TIMEOUT);
-    }
+		for (ObjectError error : ex.getBindingResult().getAllErrors()) {
+			String fieldName = ((FieldError) error).getField();
+			String errorMessage = error.getDefaultMessage();
+			String code = "400 Bad Request";
+			String errorDescription = error.getDefaultMessage();
+			FieldValidationModel errors = new FieldValidationModel(errorMessage, code, fieldName, errorDescription);
+			list.add(errors);
+		}
 
-    @Override
-    protected final ResponseEntity<Object> handleMethodArgumentNotValid(
-            MethodArgumentNotValidException ex,
-            HttpHeaders headers,
-            HttpStatus status,
-            WebRequest request) {
-
-        ResponseEntity<Object> responseEntity = null;
-        List<FieldValidationModel> list = new ArrayList<>();
-
-        for (FieldError error : ex.getBindingResult().getFieldErrors()) {
-
-            String fieldName = error.getField();
-            String errorMessage = error.getDefaultMessage();
-            String code = "400 Bad Request";
-            String errorDesc = error.getDefaultMessage();
-
-            FieldValidationModel errors =
-                    new FieldValidationModel(errorMessage, code, fieldName, errorDesc);
-            list.add(errors);
-        }
-
-        responseEntity = new ResponseEntity<>(list, HttpStatus.BAD_REQUEST);
-        return responseEntity;
-    }
+		responseEntity = new ResponseEntity<>(list, HttpStatus.BAD_REQUEST);
+		return responseEntity;
+	}
 }

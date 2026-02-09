@@ -1,12 +1,20 @@
 package com.icici.spring.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UpdatePrimaryAccountRequest {
 
+    @NotBlank
+    @NotNull(message = "userId cannot be null")
     private String userId;
+
+    @NotBlank
+    @NotNull(message = "bankId cannot be null")
     private String bankId;
+
     private String calendarType;
     private String dateFormat;
     private String amountFormat;

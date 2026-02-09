@@ -22,13 +22,13 @@ public class BankAccountDetailRequest {
 
     private String referenceId;
 
+    public BankAccountDetailRequest() {
+    }
+
     public BankAccountDetailRequest(BankAccountDetailRequest request) {
         this.bankId = request.getBankId();
         this.userId = request.getUserId();
         this.referenceId = request.getReferenceId();
-    }
-
-    public BankAccountDetailRequest() {
     }
 
     public String getBankId() {
