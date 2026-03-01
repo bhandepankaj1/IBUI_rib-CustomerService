@@ -1,0 +1,431 @@
+{
+	"info": {
+		"name": "Fetch Debit Card Limits",
+		"description": "Postman collection for Fetch Debit Card Limits API\n\nController: BankAccountCustomerServiceController\nBase Path: /bankAccountcustomerservicer\nEndpoint: POST /fetchDebitCardLimits\nContent-Type: application/json\n\nFlow: JSON Request → Encrypt with pubKey → Send to DEH → Decrypt Response with privKey → Return JSON",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "apikey",
+			"value": "your-api-key-here",
+			"type": "string"
+		},
+		{
+			"key": "sessionId",
+			"value": "your-session-id-here",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Fetch Debit Card Limits - Success",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "apikey",
+						"value": "{{apikey}}"
+					},
+					{
+						"key": "Cookie",
+						"value": "VirtualUserSession={{sessionId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"ICICI001\",\n    \"bankId\": \"ICIC0001234\",\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+					"host": ["{{baseUrl}}"],
+					"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+				},
+				"description": "Fetch debit card limits - all mandatory fields provided.\n\nRequest Fields (all mandatory):\n- userId: User ID\n- bankId: Bank ID\n- accountNumber: Savings account number\n- debitCardNumber: 16-digit debit card number"
+			},
+			"response": [
+				{
+					"name": "200 OK - Success Response",
+					"status": "OK",
+					"code": 200,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\",\n    \"emailID\": \"user@example.com\",\n    \"mobileNumber\": \"9876543210\",\n    \"cardType\": \"VISA_PLATINUM\",\n    \"atmlimit\": \"25000\",\n    \"poslimit\": \"50000\",\n    \"ecomlimit\": \"100000\",\n    \"contDomLimit\": \"50000\",\n    \"atmintLimit\": \"10000\",\n    \"posintLimit\": \"25000\",\n    \"eComIntLimit\": \"50000\",\n    \"contIntLimit\": \"25000\",\n    \"activatedForInternationalLimit\": \"Y\",\n    \"atmDomFlag\": \"Y\",\n    \"posDomFlag\": \"Y\",\n    \"ecomDomFlag\": \"Y\",\n    \"contDomFlag\": \"Y\",\n    \"atmIntFlag\": \"N\",\n    \"posIntFlag\": \"N\",\n    \"ecomIntFlag\": \"N\",\n    \"contIntFlag\": \"N\"\n}",
+					"_postman_previewlanguage": "json"
+				},
+				{
+					"name": "403 Forbidden - Invalid Session",
+					"status": "Forbidden",
+					"code": 403,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "text/plain"
+						}
+					],
+					"body": "Invalid Session",
+					"_postman_previewlanguage": "text"
+				}
+			]
+		},
+		{
+			"name": "Fetch Debit Card Limits - Missing userId",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "apikey",
+						"value": "{{apikey}}"
+					},
+					{
+						"key": "Cookie",
+						"value": "VirtualUserSession={{sessionId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bankId\": \"ICIC0001234\",\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+					"host": ["{{baseUrl}}"],
+					"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+				},
+				"description": "Validation test - missing userId field.\nExpected: 400 Bad Request with validation error."
+			},
+			"response": [
+				{
+					"name": "400 Bad Request - Validation Error",
+					"status": "Bad Request",
+					"code": 400,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"code\": \"400\",\n    \"message\": \"Validation failed: userId: userId is mandatory\",\n    \"status\": 400,\n    \"timestamp\": 1707654321000\n}",
+					"_postman_previewlanguage": "json"
+				}
+			]
+		},
+		{
+			"name": "Fetch Debit Card Limits - Missing bankId",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "apikey",
+						"value": "{{apikey}}"
+					},
+					{
+						"key": "Cookie",
+						"value": "VirtualUserSession={{sessionId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"ICICI001\",\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+					"host": ["{{baseUrl}}"],
+					"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+				},
+				"description": "Validation test - missing bankId field.\nExpected: 400 Bad Request with validation error."
+			},
+			"response": [
+				{
+					"name": "400 Bad Request - Validation Error",
+					"status": "Bad Request",
+					"code": 400,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"code\": \"400\",\n    \"message\": \"Validation failed: bankId: bankId is mandatory\",\n    \"status\": 400,\n    \"timestamp\": 1707654321000\n}",
+					"_postman_previewlanguage": "json"
+				}
+			]
+		},
+		{
+			"name": "Fetch Debit Card Limits - Missing accountNumber",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "apikey",
+						"value": "{{apikey}}"
+					},
+					{
+						"key": "Cookie",
+						"value": "VirtualUserSession={{sessionId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"ICICI001\",\n    \"bankId\": \"ICIC0001234\",\n    \"debitCardNumber\": \"4567890123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+					"host": ["{{baseUrl}}"],
+					"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+				},
+				"description": "Validation test - missing accountNumber field.\nExpected: 400 Bad Request with validation error."
+			},
+			"response": [
+				{
+					"name": "400 Bad Request - Validation Error",
+					"status": "Bad Request",
+					"code": 400,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"code\": \"400\",\n    \"message\": \"Validation failed: accountNumber: accountNumber is mandatory\",\n    \"status\": 400,\n    \"timestamp\": 1707654321000\n}",
+					"_postman_previewlanguage": "json"
+				}
+			]
+		},
+		{
+			"name": "Fetch Debit Card Limits - Missing debitCardNumber",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "apikey",
+						"value": "{{apikey}}"
+					},
+					{
+						"key": "Cookie",
+						"value": "VirtualUserSession={{sessionId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"ICICI001\",\n    \"bankId\": \"ICIC0001234\",\n    \"accountNumber\": \"123456789012\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+					"host": ["{{baseUrl}}"],
+					"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+				},
+				"description": "Validation test - missing debitCardNumber field.\nExpected: 400 Bad Request with validation error."
+			},
+			"response": [
+				{
+					"name": "400 Bad Request - Validation Error",
+					"status": "Bad Request",
+					"code": 400,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"code\": \"400\",\n    \"message\": \"Validation failed: debitCardNumber: debitCardNumber is mandatory\",\n    \"status\": 400,\n    \"timestamp\": 1707654321000\n}",
+					"_postman_previewlanguage": "json"
+				}
+			]
+		},
+		{
+			"name": "Fetch Debit Card Limits - Empty Body",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "apikey",
+						"value": "{{apikey}}"
+					},
+					{
+						"key": "Cookie",
+						"value": "VirtualUserSession={{sessionId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+					"host": ["{{baseUrl}}"],
+					"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+				},
+				"description": "Validation test - empty JSON body.\nExpected: 400 Bad Request with all 4 validation errors."
+			},
+			"response": [
+				{
+					"name": "400 Bad Request - All Validations Failed",
+					"status": "Bad Request",
+					"code": 400,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"code\": \"400\",\n    \"message\": \"Validation failed: userId: userId is mandatory; bankId: bankId is mandatory; accountNumber: accountNumber is mandatory; debitCardNumber: debitCardNumber is mandatory\",\n    \"status\": 400,\n    \"timestamp\": 1707654321000\n}",
+					"_postman_previewlanguage": "json"
+				}
+			]
+		},
+		{
+			"name": "Fetch Debit Card Limits - No Cookie (Invalid Session)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "apikey",
+						"value": "{{apikey}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"ICICI001\",\n    \"bankId\": \"ICIC0001234\",\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+					"host": ["{{baseUrl}}"],
+					"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+				},
+				"description": "Session test - no Cookie header sent.\nExpected: 403 Forbidden (session validation fails)."
+			},
+			"response": [
+				{
+					"name": "403 Forbidden - Invalid Session",
+					"status": "Forbidden",
+					"code": 403,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "text/plain"
+						}
+					],
+					"body": "Invalid Session",
+					"_postman_previewlanguage": "text"
+				}
+			]
+		},
+		{
+			"name": "Fetch Debit Card Limits - No apikey Header",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Cookie",
+						"value": "VirtualUserSession={{sessionId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": \"ICICI001\",\n    \"bankId\": \"ICIC0001234\",\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+					"host": ["{{baseUrl}}"],
+					"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+				},
+				"description": "Test without apikey header.\napikey is optional (required=false), so request should still proceed.\nExpected: 200 OK if session is valid and DEH responds."
+			},
+			"response": [
+				{
+					"name": "200 OK - Success Without apikey",
+					"status": "OK",
+					"code": 200,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\",\n    \"emailID\": \"user@example.com\",\n    \"mobileNumber\": \"9876543210\",\n    \"cardType\": \"VISA_PLATINUM\",\n    \"atmlimit\": \"25000\",\n    \"poslimit\": \"50000\",\n    \"ecomlimit\": \"100000\",\n    \"contDomLimit\": \"50000\",\n    \"atmintLimit\": \"10000\",\n    \"posintLimit\": \"25000\",\n    \"eComIntLimit\": \"50000\",\n    \"contIntLimit\": \"25000\",\n    \"activatedForInternationalLimit\": \"Y\",\n    \"atmDomFlag\": \"Y\",\n    \"posDomFlag\": \"Y\",\n    \"ecomDomFlag\": \"Y\",\n    \"contDomFlag\": \"Y\",\n    \"atmIntFlag\": \"N\",\n    \"posIntFlag\": \"N\",\n    \"ecomIntFlag\": \"N\",\n    \"contIntFlag\": \"N\"\n}",
+					"_postman_previewlanguage": "json"
+				}
+			]
+		}
+	]
+}

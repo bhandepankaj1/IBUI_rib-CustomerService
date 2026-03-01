@@ -1,0 +1,32 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: rib-bankaccount-cug
+  namespace: ribui-cug
+data:
+  application.yml: |-
+    eureka:
+      client:
+        serviceUrl:
+          defaultZone: http://service-discovery-cug:8761/eureka/
+      instance:
+        hostname: rib-bankaccount-cug
+    icici:
+      request:
+        encryption:
+          publicKey: MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAsIwVS
+      response:
+        encryption:
+          privateKey: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBA
+    rib:
+      apikey: 3fXiXw4K1IDSyy8PAGtPBWaemSgMHmONEcop2jYd08Yvn5rT
+      isMocked: false
+    logging:
+      level:
+        root: WARN
+        com:
+          baeldung: TRACE
+
+  configuration.yml: |-
+    uriPrefix: https://middlewares.icicibankltd.com/v1/bankaccounts/bank
+    miniStatementUrl: https://middlewares.icicibankltd.com/v1/bankaccounts

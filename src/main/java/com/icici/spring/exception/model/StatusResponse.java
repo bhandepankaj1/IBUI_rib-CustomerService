@@ -7,13 +7,13 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class StatusResponse {
 
-    private List<AccountNotFoundErrorResponse> message;
+    private List<String> message;
 
-    public List<AccountNotFoundErrorResponse> getMessage() {
+    public List<String> getMessage() {
         return message;
     }
 
-    public void setMessage(List<AccountNotFoundErrorResponse> message) {
+    public void setMessage(List<String> message) {
         this.message = message;
     }
 }

@@ -1,0 +1,21 @@
+{
+  "userId": "USER001",
+  "bankId": "ICICI",
+  "savingsAccNumber": "123456789012",
+  "debitCardNumber": "4321567890123456",
+  "debitCardType": "Classic",
+  "mobileNumber": "9876543210",
+  "emailId": "customer@example.com",
+  "panCardDetails": "ABCDE1234F",
+  "CardTypeRadio": "Platinum",
+  "nameOnCard": "RAJESH KUMAR",
+  "expDebitCardType": "Platinum",
+  "minorAct": "N",
+  "edcType": "EDC001",
+  "mode": "UPGRADE",
+  "typeOfAddress": "Communication Address",
+  "addrType": "HOME",
+  "commAddress": "123 MG Road Andheri East",
+  "city": "Mumbai",
+  "state": "Maharashtra"
+}

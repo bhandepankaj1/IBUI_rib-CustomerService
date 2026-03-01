@@ -1,0 +1,105 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: rib-bankaccount-live
+  namespace: ribui-live
+  uid: 93d57b46-365b-4c93-869d-9c9f1c022e05
+  resourceVersion: '377141471'
+  generation: 60
+  creationTimestamp: '2024-06-05T10:10:14Z'
+  annotations:
+    deployment.kubernetes.io/revision: '10'
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rib-bankaccount-live
+
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: rib-bankaccount-live
+
+    spec:
+      restartPolicy: Always
+      serviceAccountName: ribuiprod
+      imagePullSecrets:
+        - name: ribui-prod
+      schedulerName: default-scheduler
+      terminationGracePeriodSeconds: 30
+      securityContext: {}
+
+      containers:
+        - name: rib-bankaccount-live
+          resources:
+            limits:
+              cpu: '2'
+              memory: 3Gi
+            requests:
+              cpu: '1'
+              memory: 2Gi
+
+          terminationMessagePath: /dev/termination-log
+
+          env:
+            - name: TZ
+              value: Asia/Calcutta
+
+          securityContext:
+            runAsUser: 0
+
+          ports:
+            - containerPort: 8081
+              protocol: TCP
+
+          imagePullPolicy: Always
+
+          volumeMounts:
+            - name: rib-bankaccount-live
+              mountPath: /etc/config
+
+          terminationMessagePolicy: File
+
+          image: 'quay-registry.apps.ocpcorpprod.icicibankltd.com/ribui-prod/bankaccount'
+
+      serviceAccount: ribuiprod
+
+      volumes:
+        - name: rib-bankaccount-live
+          configMap:
+            name: rib-bankaccount-live
+            defaultMode: 420
+
+      dnsPolicy: ClusterFirst
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 25%
+      maxSurge: 25%
+
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+
+status:
+  observedGeneration: 60
+  replicas: 1
+  updatedReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  conditions:
+    - type: Progressing
+      status: 'True'
+      lastUpdateTime: '2024-11-28T06:13:06Z'
+      lastTransitionTime: '2024-06-05T10:10:14Z'
+      reason: NewReplicaSetAvailable
+      message: ReplicaSet "rib-bankaccount-live-54c754485" has successfully progressed.
+
+    - type: Available
+      status: 'True'
+      lastUpdateTime: '2024-11-29T09:54:58Z'
+      lastTransitionTime: '2024-11-29T09:54:58Z'
+      reason: MinimumReplicasAvailable
+      message: Deployment has minimum availability.

@@ -1,0 +1,289 @@
+{
+	"info": {
+		"name": "BankAccount Microservice",
+		"description": "All API endpoints for BankAccount Microservice (rib-bankaccount-live)\n\nPort: 8081\n\nControllers:\n1. BankAccountController (/bankaccount)\n2. BankAccountCustomerServiceController (/bankAccountcustomerservicer)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "apikey",
+			"value": "your-api-key-here",
+			"type": "string"
+		},
+		{
+			"key": "sessionId",
+			"value": "your-session-id-here",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "ICICI001",
+			"type": "string"
+		},
+		{
+			"key": "bankId",
+			"value": "ICIC0001234",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "BankAccountController",
+			"description": "Base Path: /bankaccount\nEndpoints: bankAccountList, bankAccountDetail, miniTransactionDetail",
+			"item": [
+				{
+					"name": "1. Bank Account List",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Cookie",
+								"value": "VirtualUserSession={{sessionId}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"bankId\": \"{{bankId}}\",\n    \"userId\": \"{{userId}}\",\n    \"accountType\": \"SBA\",\n    \"customerId\": \"CUS123456\",\n    \"accountCategory\": \"SAVINGS\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bankaccount/bankAccountList",
+							"host": ["{{baseUrl}}"],
+							"path": ["bankaccount", "bankAccountList"]
+						},
+						"description": "Get list of all bank accounts for a user.\n\nMandatory: bankId, userId\nOptional: accountType, customerId, accountCategory"
+					}
+				},
+				{
+					"name": "2. Bank Account Detail",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Cookie",
+								"value": "VirtualUserSession={{sessionId}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"bankId\": \"{{bankId}}\",\n    \"userId\": \"{{userId}}\",\n    \"accountId\": \"123456789012\",\n    \"referenceId\": \"REF001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bankaccount/bankAccountDetail",
+							"host": ["{{baseUrl}}"],
+							"path": ["bankaccount", "bankAccountDetail"]
+						},
+						"description": "Get detailed information for a specific bank account.\n\nMandatory: bankId, userId, accountId\nOptional: referenceId"
+					}
+				},
+				{
+					"name": "3. Mini Transaction Detail (JSON)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Cookie",
+								"value": "VirtualUserSession={{sessionId}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"bankId\": \"{{bankId}}\",\n    \"userId\": \"{{userId}}\",\n    \"accountId\": \"123456789012\",\n    \"referenceId\": \"REF001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bankaccount/miniTransactionDetail",
+							"host": ["{{baseUrl}}"],
+							"path": ["bankaccount", "miniTransactionDetail"]
+						},
+						"description": "Get mini transaction details as JSON response.\n\nMandatory: bankId, userId\nOptional: accountId (alphanumeric only), referenceId\n\nNo reportFormat header = JSON response"
+					}
+				},
+				{
+					"name": "3. Mini Transaction Detail (PDF)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Cookie",
+								"value": "VirtualUserSession={{sessionId}}"
+							},
+							{
+								"key": "reportFormat",
+								"value": "PDF"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"bankId\": \"{{bankId}}\",\n    \"userId\": \"{{userId}}\",\n    \"accountId\": \"123456789012\",\n    \"referenceId\": \"REF001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bankaccount/miniTransactionDetail",
+							"host": ["{{baseUrl}}"],
+							"path": ["bankaccount", "miniTransactionDetail"]
+						},
+						"description": "Get mini transaction details as PDF/file download.\n\nMandatory: bankId, userId\nOptional: accountId (alphanumeric only), referenceId\n\nreportFormat header = PDF/file response with Content-Disposition"
+					}
+				}
+			]
+		},
+		{
+			"name": "BankAccountCustomerServiceController",
+			"description": "Base Path: /bankAccountcustomerservicer\nEndpoints: fetchDebitCardLimits, updateDebitCardLimits, upgradeAtmDebitCard",
+			"item": [
+				{
+					"name": "4. Fetch Debit Card Limits",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "apikey",
+								"value": "{{apikey}}"
+							},
+							{
+								"key": "Cookie",
+								"value": "VirtualUserSession={{sessionId}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"{{userId}}\",\n    \"bankId\": \"{{bankId}}\",\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bankAccountcustomerservicer/fetchDebitCardLimits",
+							"host": ["{{baseUrl}}"],
+							"path": ["bankAccountcustomerservicer", "fetchDebitCardLimits"]
+						},
+						"description": "Fetch debit card limits for a specific card.\n\nContent-Type: application/json\nuserId: from JSON body\n\nMandatory: userId, bankId, accountNumber, debitCardNumber\n\nFlow: JSON body → encrypt with pubKey → send to DEH → decrypt response with privKey → return JSON"
+					}
+				},
+				{
+					"name": "5. Update Debit Card Limits",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/plain"
+							},
+							{
+								"key": "apikey",
+								"value": "{{apikey}}"
+							},
+							{
+								"key": "userId",
+								"value": "{{userId}}"
+							},
+							{
+								"key": "Cookie",
+								"value": "VirtualUserSession={{sessionId}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "PASTE_ENCRYPTED_STRING_HERE",
+							"options": {
+								"raw": {
+									"language": "text"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bankAccountcustomerservicer/updateDebitCardLimits",
+							"host": ["{{baseUrl}}"],
+							"path": ["bankAccountcustomerservicer", "updateDebitCardLimits"]
+						},
+						"description": "Update debit card limits (domestic/international).\n\nContent-Type: text/plain\nuserId: from HEADER (not body)\nBody: Pre-encrypted string from UI\n\nOriginal JSON before encryption:\n{\n    \"userId\": \"ICICI001\",\n    \"bankId\": \"ICIC0001234\",\n    \"accountNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\",\n    \"limitChange\": \"UPDATE\",\n    \"typeOflimit\": \"DOMESTIC\",\n    \"limitForCW\": \"25000\",\n    \"limitForRT\": \"50000\",\n    \"limitForET\": \"100000\",\n    \"limitForCP\": \"50000\",\n    \"ilimitForCW\": \"10000\",\n    \"ilimitForRT\": \"25000\",\n    \"ilimitForET\": \"50000\",\n    \"ilimitForCP\": \"25000\",\n    \"atmDomesticFlag\": \"Y\",\n    \"posDomesticFlag\": \"Y\",\n    \"ecomDomesticFlag\": \"Y\",\n    \"nfcDomesticFlag\": \"N\",\n    \"atmInternationalFlag\": \"N\",\n    \"posInternationalFlag\": \"N\",\n    \"ecomInternationalFlag\": \"N\",\n    \"nfcInternationalFlag\": \"N\",\n    \"emailID\": \"user@example.com\",\n    \"activatedForInternationalLimit\": \"N\"\n}\n\nMandatory: userId, bankId, accountNumber, debitCardNumber, limitChange, typeOflimit\nOptional: All limit values, flags, emailID, activatedForInternationalLimit\n\nFlow: Encrypted body → forward as-is to DEH → decrypt response with privKey → return JSON"
+					}
+				},
+				{
+					"name": "6. Upgrade ATM Debit Card",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/plain"
+							},
+							{
+								"key": "apikey",
+								"value": "{{apikey}}"
+							},
+							{
+								"key": "userId",
+								"value": "{{userId}}"
+							},
+							{
+								"key": "Cookie",
+								"value": "VirtualUserSession={{sessionId}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "PASTE_ENCRYPTED_STRING_HERE",
+							"options": {
+								"raw": {
+									"language": "text"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bankAccountcustomerservicer/upgradeAtmDebitCard",
+							"host": ["{{baseUrl}}"],
+							"path": ["bankAccountcustomerservicer", "upgradeAtmDebitCard"]
+						},
+						"description": "Request upgrade of ATM debit card (e.g., Platinum to Signature).\n\nContent-Type: text/plain\nuserId: from HEADER (not body)\nBody: Pre-encrypted string from UI\n\nOriginal JSON before encryption:\n{\n    \"userId\": \"ICICI001\",\n    \"bankId\": \"ICIC0001234\",\n    \"savingsAccNumber\": \"123456789012\",\n    \"debitCardNumber\": \"4567890123456789\",\n    \"debitCardType\": \"VISA_PLATINUM\",\n    \"mobileNumber\": \"9876543210\",\n    \"emailId\": \"user@example.com\",\n    \"panCardDetails\": \"ABCDE1234F\",\n    \"CardTypeRadio\": \"NEW\",\n    \"nameOnCard\": \"RAHUL SHARMA\",\n    \"expDebitCardType\": \"VISA_SIGNATURE\",\n    \"minorAct\": \"N\",\n    \"edcType\": \"UPGRADE\",\n    \"mode\": \"ONLINE\",\n    \"typeOfAddress\": \"Communication\",\n    \"addrType\": \"HOME\",\n    \"commAddress\": \"123 MG Road, Andheri West\",\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\",\n    \"iboxCity\": \"\",\n    \"iboxState\": \"\",\n    \"iboxTerminal\": \"\",\n    \"iboxTerminalAddress\": \"\"\n}\n\nMandatory (14): userId, bankId, savingsAccNumber, debitCardNumber, debitCardType, mobileNumber, emailId, panCardDetails, CardTypeRadio, nameOnCard, expDebitCardType, minorAct, edcType, mode\nOptional: typeOfAddress, addrType, commAddress, city, state, iboxCity, iboxState, iboxTerminal, iboxTerminalAddress\n\nFlow: Encrypted body → forward as-is to DEH → decrypt response with privKey → return JSON"
+					}
+				}
+			]
+		}
+	]
+}

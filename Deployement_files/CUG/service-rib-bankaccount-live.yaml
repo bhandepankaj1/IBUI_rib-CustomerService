@@ -1,0 +1,42 @@
+creationTimestamp: '2024-11-22T10:45:15Z'
+managedFields:
+  - manager: Mozilla
+    operation: Update
+    apiVersion: v1
+    time: '2024-11-22T10:45:15Z'
+    fieldsType: FieldsV1
+    fieldsV1:
+      'f:spec':
+        'f:internalTrafficPolicy': {}
+        'f:ipFamilies': {}
+        'f:ipFamilyPolicy': {}
+        'f:ports':
+          .: {}
+          'k:{"port":8081,"protocol":"TCP"}':
+            .: {}
+            'f:port': {}
+            'f:protocol': {}
+            'f:targetPort': {}
+        'f:selector': {}
+        'f:sessionAffinity': {}
+        'f:type': {}
+
+spec:
+  clusterIP: 10.137.112.20
+  ipFamilies:
+    - IPv4
+  ports:
+    - protocol: TCP
+      port: 8081
+      targetPort: 8081
+  internalTrafficPolicy: Cluster
+  clusterIPs:
+    - 10.137.112.20
+  type: ClusterIP
+  ipFamilyPolicy: SingleStack
+  sessionAffinity: None
+  selector:
+    app: rib-bankaccount
+
+status:
+  loadBalancer: {}

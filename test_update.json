@@ -1,0 +1,16 @@
+{
+  "userId": "USER001",
+  "bankId": "ICICI",
+  "accountNumber": "123456789012",
+  "debitCardNumber": "4321567890123456",
+  "limitChange": "DOMESTIC",
+  "typeOflimit": "DAILY",
+  "limitForCW": "50000",
+  "limitForRT": "100000",
+  "limitForET": "75000",
+  "limitForCP": "25000",
+  "atmDomesticFlag": "Y",
+  "posDomesticFlag": "Y",
+  "ecomDomesticFlag": "Y",
+  "nfcDomesticFlag": "Y"
+}

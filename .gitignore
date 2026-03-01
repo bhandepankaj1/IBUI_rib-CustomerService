@@ -35,6 +35,11 @@ build/
 ### Misc ###
 logs/
 nul
+_nul
 .claude/
 run_output.log
 test_endpoints.ps1
+hs_err_pid*.log
+replay_pid*.log
+run_error.log
+run_test.log

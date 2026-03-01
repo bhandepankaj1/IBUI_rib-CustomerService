@@ -1,0 +1,175 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  generateName: rib-bankaccount-live-54c754485-
+  annotations:
+    k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["10.33.4.145"]}}'
+    k8s.v1.cni.cncf.io/network-status: |-
+      [{
+          "name": "ovn-kubernetes",
+          "interface": "eth0",
+          "ips": [
+              "10.33.4.145"
+          ],
+          "mac": "0a:58:0a:21:04:91",
+          "default": true,
+          "dns": {}
+      }]
+    openshift.io/scc: anyuid
+  resourceVersion: '377141463'
+  name: rib-bankaccount-live-54c754485-jhhw4
+  uid: 1116edd3-df5d-4f6f-a8e4-441a73ee37cf
+  creationTimestamp: '2024-11-29T09:54:29Z'
+  namespace: ribui-live
+
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: ReplicaSet
+      name: rib-bankaccount-live-54c754485
+      uid: b60bfb54-e667-4233-bad5-35aaa3eb1325
+      controller: true
+      blockOwnerDeletion: true
+
+spec:
+  nodeSelector:
+    type: ribui
+
+  restartPolicy: Always
+  serviceAccountName: ribuiprod
+
+  imagePullSecrets:
+    - name: ribui-prod
+
+  priority: 0
+  schedulerName: default-scheduler
+  enableServiceLinks: true
+  terminationGracePeriodSeconds: 30
+  preemptionPolicy: PreemptLowerPriority
+  nodeName: i0387902cpa189.ocpcorp2prod.icicibankltd.com
+
+  securityContext:
+    seLinuxOptions:
+      level: 's0:c24,c9'
+
+  containers:
+    - name: rib-bankaccount-live
+
+      resources:
+        limits:
+          cpu: '2'
+          memory: 3Gi
+        requests:
+          cpu: '1'
+          memory: 2Gi
+
+      terminationMessagePath: /dev/termination-log
+
+      env:
+        - name: TZ
+          value: Asia/Calcutta
+
+      securityContext:
+        capabilities:
+          drop:
+            - MKNOD
+        runAsUser: 0
+
+      ports:
+        - containerPort: 8081
+          protocol: TCP
+
+      imagePullPolicy: Always
+
+      volumeMounts:
+        - name: rib-bankaccount-live
+          mountPath: /etc/config
+
+        - name: kube-api-access-855ss
+          readOnly: true
+          mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+
+      terminationMessagePolicy: File
+
+      image: quay-registry.apps.ocpcorpprod.icicibankltd.com/ribui-prod/bankaccount
+
+  serviceAccount: ribuiprod
+
+  volumes:
+    - name: rib-bankaccount-live
+      configMap:
+        name: rib-bankaccount-live
+        defaultMode: 420
+
+    - name: kube-api-access-855ss
+      projected:
+        sources:
+          - serviceAccountToken:
+              expirationSeconds: 3607
+              path: token
+
+          - configMap:
+              name: kube-root-ca.crt
+              items:
+                - key: ca.crt
+                  path: ca.crt
+
+          - downwardAPI:
+              items:
+                - path: namespace
+                  fieldRef:
+                    apiVersion: v1
+                    fieldPath: metadata.namespace
+
+          - configMap:
+              name: openshift-service-ca.crt
+              items:
+                - key: service-ca.crt
+                  path: service-ca.crt
+
+  dnsPolicy: ClusterFirst
+
+  tolerations:
+    - key: node.kubernetes.io/not-ready
+      operator: Exists
+      effect: NoExecute
+      tolerationSeconds: 300
+
+    - key: node.kubernetes.io/unreachable
+      operator: Exists
+      effect: NoExecute
+      tolerationSeconds: 300
+
+    - key: node.kubernetes.io/memory-pressure
+      operator: Exists
+      effect: NoSchedule
+
+status:
+  phase: Running
+
+  conditions:
+    - type: Initialized
+      status: 'True'
+      lastProbeTime: null
+      lastTransitionTime: '2024-11-29T09:54:29Z'
+
+    - type: Ready
+      status: 'True'
+      lastProbeTime: null
+      lastTransitionTime: '2024-11-29T09:54:58Z'
+
+    - type: ContainersReady
+      status: 'True'
+      lastProbeTime: null
+      lastTransitionTime: '2024-11-29T09:54:58Z'
+
+    - type: PodScheduled
+      status: 'True'
+      lastProbeTime: null
+      lastTransitionTime: '2024-11-29T09:54:29Z'
+
+  hostIP: 10.141.128.33
+  podIP: 10.33.4.145
+  podIPs:
+    - ip: 10.33.4.145
+
+  startTime: '2024-11-29T09:54:29Z'

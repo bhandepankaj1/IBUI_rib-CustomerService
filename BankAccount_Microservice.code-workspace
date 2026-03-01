@@ -1,0 +1,158 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "java.compile.nullAnalysis.mode": "automatic",
+        "java.project.sourcePaths": [
+            "src/main/java",
+            "src/test/java"
+        ],
+        "java.project.outputPath": "target",
+        "java.project.referencedLibraries": [
+            "target/**/*.jar"
+        ],
+
+        "spring-boot.ls.java.vmargs": "-Dspring.profiles.active=local",
+
+        "java.debug.settings.vmArgs": "-Dspring.profiles.active=local",
+
+        "editor.formatOnSave": true,
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "files.encoding": "utf8",
+        "files.trimTrailingWhitespace": true,
+        "files.exclude": {
+            "**/target": true,
+            "**/.classpath": true,
+            "**/.project": true,
+            "**/.settings": true,
+            "**/.factorypath": true,
+            "**/hs_err_pid*.log": true,
+            "**/replay_pid*.log": true
+        },
+
+        "java.configuration.maven.userSettings": "",
+        "maven.executable.path": "",
+
+        "search.exclude": {
+            "**/target": true,
+            "**/node_modules": true,
+            "**/.git": true,
+            "**/logs": true
+        }
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "type": "java",
+                "name": "BankAccount - Local",
+                "request": "launch",
+                "mainClass": "com.icici.spring.BankaccountprojectApplication",
+                "projectName": "bankaccountproject",
+                "vmArgs": "-Dspring.profiles.active=local",
+                "env": {
+                    "SPRING_PROFILES_ACTIVE": "local"
+                },
+                "console": "integratedTerminal"
+            },
+            {
+                "type": "java",
+                "name": "BankAccount - UAT",
+                "request": "launch",
+                "mainClass": "com.icici.spring.BankaccountprojectApplication",
+                "projectName": "bankaccountproject",
+                "vmArgs": "-Dspring.profiles.active=uat",
+                "env": {
+                    "SPRING_PROFILES_ACTIVE": "uat"
+                },
+                "console": "integratedTerminal"
+            },
+            {
+                "type": "java",
+                "name": "BankAccount - CUG",
+                "request": "launch",
+                "mainClass": "com.icici.spring.BankaccountprojectApplication",
+                "projectName": "bankaccountproject",
+                "vmArgs": "-Dspring.profiles.active=cug",
+                "env": {
+                    "SPRING_PROFILES_ACTIVE": "cug"
+                },
+                "console": "integratedTerminal"
+            },
+            {
+                "type": "java",
+                "name": "BankAccount - PROD",
+                "request": "launch",
+                "mainClass": "com.icici.spring.BankaccountprojectApplication",
+                "projectName": "bankaccountproject",
+                "vmArgs": "-Dspring.profiles.active=prod",
+                "env": {
+                    "SPRING_PROFILES_ACTIVE": "prod",
+                    "CARDLIMIT_API_KEY": "",
+                    "FETCHDEBITCARDLIMIT_API_KEY": "",
+                    "UPDATEDEBITCARDLIMIT_API_KEY": "",
+                    "UPGRADEATMDEBITCARD_API_KEY": ""
+                },
+                "console": "integratedTerminal"
+            }
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Maven: Clean Install",
+                "type": "shell",
+                "command": "mvnw.cmd clean install -DskipTests",
+                "group": "build",
+                "problemMatcher": ["$javac"]
+            },
+            {
+                "label": "Maven: Clean Compile",
+                "type": "shell",
+                "command": "mvnw.cmd clean compile",
+                "group": "build",
+                "problemMatcher": ["$javac"]
+            },
+            {
+                "label": "Maven: Test",
+                "type": "shell",
+                "command": "mvnw.cmd test",
+                "group": "test",
+                "problemMatcher": ["$javac"]
+            },
+            {
+                "label": "Maven: Package",
+                "type": "shell",
+                "command": "mvnw.cmd clean package -DskipTests",
+                "group": "build",
+                "problemMatcher": ["$javac"]
+            },
+            {
+                "label": "Run Local (Spring Boot)",
+                "type": "shell",
+                "command": "mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local",
+                "group": {
+                    "kind": "build",
+                    "isDefault": true
+                },
+                "problemMatcher": []
+            }
+        ]
+    },
+    "extensions": {
+        "recommendations": [
+            "vscjava.vscode-java-pack",
+            "vmware.vscode-spring-boot",
+            "vscjava.vscode-spring-boot-dashboard",
+            "vscjava.vscode-spring-initializr",
+            "vscjava.vscode-maven",
+            "redhat.java"
+        ]
+    }
+}
